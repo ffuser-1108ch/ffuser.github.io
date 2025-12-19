@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FFUSER</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background-color: #0a0a12; /* 深色夜空背景 */
+            font-family: 'Press Start 2P', cursive;
+            position: relative;
+            overflow: hidden; /* 隐藏超出屏幕的萤火虫 */
+        }
+        /* 萤火虫容器 */
+        .fireflies {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none; /* 不影响按钮点击 */
+        }
+        /* 萤火虫样式 */
+        .firefly {
+            position: absolute;
+            width: 3px;
+            height: 3px;
+            background-color: #f8f172;
+            border-radius: 50%;
+            opacity: 0.6;
+            animation: 
+                flicker 2s infinite alternate,
+                float 8s infinite linear;
+        }
+        /* 萤火闪烁动画 */
+        @keyframes flicker {
+            0% { opacity: 0.3; transform: scale(0.8); }
+            100% { opacity: 0.9; transform: scale(1.2); }
+        }
+        /* 萤火漂浮动画 */
+        @keyframes float {
+            0% { transform: translate(0, 0) rotate(0deg); }
+            100% { transform: translate(calc(random() * 100vw), calc(random() * 100vh)) rotate(360deg); }
+        }
+        /* 标题方块字体+渐变色样式 */
+        .title {
+            font-size: 5vw;
+            font-weight: 400;
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4, #45b7d1, #96ceb4);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            background-size: 400% 400%;
+            animation: gradientMove 8s ease infinite;
+            margin-bottom: 4vw;
+            文本对齐: 中心;
+            字母间距: 0.2VW;
+            Z指数: 1; /* 确保标题在萤火虫上方 */
+        }
+        /* 按钮容器 */
+        .btn-容器 {
+            显示: 弯曲;
+            差距: 2VW;
+            柔性缠绕: 包;
+            justify-content: 中心;
+            填充: 0 2VW;
+            Z指数: 1; /* 确保按钮在萤火虫上方 */
+        }
+        /* 按钮样式 */
+        .BTN {
+            填充: 1.5VW 3VW;
+            字体大小: 2VW;
+            字体粗细: 400;
+            边境: 没有一个;
+            边界半径: 0.5VW;
+            光标: 指针;
+            文字装饰: 没有一个;
+            颜色: 白色的;
+            背景尺寸: 200% 200%;
+            动画: gradientMove 5s 缓解 无限的;
+            过渡: 改变 0.3s 缓解;
+            字体系列: '按开始2P', 草书;
+        }
+        .btn-官方 {
+            背景: 线性梯度(45deg，#ff7e5f，#feb47b);
+        }
+        .btn-join {
+            背景: 线性梯度(45deg，#667e一个，#764ba2);
+        }
+        .btn-download {
+            背景: 线性梯度(45deg，#20e0d0，#00bfa5);
+        }
+        .BTN:盘旋 {
+            改变: 规模(1.05);
+            箱形阴影: 0 0 2VW RGBA(255, 255, 255, 0.3);
+        }
+        /* 渐变流动动画 */
+        @keyframes gradientMove {
+            0% { 背景位置: 0% 50%; }
+            50% { 背景位置: 100% 50%; }
+            100% { 背景位置: 0% 50%; }
+        }
+        /* 响应式调整 */
+        @介质 (最大宽度: 768PX) {
+            .标题 {
+                字体大小: 7VW;
+                底边距: 6VW;
+                字母间距: 0.1VW;
+            }
+            .BTN {
+                字体大小: 3VW;
+                填充: 2.5VW 5VW;
+                边界半径: 1VW;
+            }
+            .btn-容器 {
+                差距: 3VW;
+            }
+        }
+       
+        @font-face {
+            字体系列: '按开始2P';
+            src: URL('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+        }
+</风格>
+<!-- 引入方块字体 -->
+<链接 rel="PRECONNECT" href="https://fonts.googleapis.com">
+<链接 rel="PRECONNECT" href="https://fonts.gstatic.com" 交叉起源>
+</头>
+<身体>
+<!-- 萤火虫容器 -->
+<div 班级="萤火虫" 身份标识="萤火虫"></div>
+    
+<H1 班级="标题">FFUSERC</H1>
+<div 班级="btn-容器">
+        
+<一个 href="https://qm.qq.com/q/wJttTTFKDe" 班级="btn btn-join" 目标="_空白">加入</一个>
+<一个 href="https://www.123865.com/s/VnGBTd-nRo0v" 班级="btn btn-download" 目标="_空白">下载</一个>
+</div>
+
+<脚本>
+        // 生成萤火虫
+        功能createFireflys() {
+            Const 容器=文件.getElementById('萤火虫');
+
+            为 (让 我=0;我<数数;我++) {
+                Const 萤火虫=文件.createElement('div');
+                萤火虫.classList.添加('萤火虫');
+
+                // 随机初始位置
+                萤火虫.风格.左=`${数学.随机()* 100}VW';
+                萤火虫.风格.顶端=`${数学.随机()* 100}VH';
+
+                // 随机动画延迟和时长，避免同步
+                萤火虫.风格.animationDelay=‘${数学.随机()*5}s'；{数学.随机()* 5}s‘;
+萤火虫.风格.animationDuration='${5+数学.随机()*5&}s'；萤火虫.风格.animationDuration=`${5+数学.随机()* 5&}s‘;
+
+// 随机颜色（黄-绿渐变，贴合萤火）// 随机颜色（黄-绿渐变，贴合萤火）
+Const色调=60+数学.随机()*30；()</超文本标记语言>Const 色调=60+数学.随机()* 30;()</超文本标记语言>
+萤火虫.风格.backgroundColor='HSL(${色调}，90%，70%)'；萤火虫.风格.backgroundColor='HSL(${色调}, 90%, 70%)`;
+
+容器.appendChild(萤火虫)；容器.appendChild(萤火虫);
+}}
+}}
+
+//页面加载完成后生成萤火虫页面加载完成后生成萤火虫
+窗户.onload=createFireflys；窗户.onload=createFireflys;
+</脚本></脚本>
+</身体>身体>
+</超文本标记语言>超文本标记语言>
